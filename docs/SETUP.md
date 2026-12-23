@@ -8,7 +8,7 @@
 - Vapi account and assistant
 
 ## 2. Import
-n8n > Workflows > **Import from file** > `workflows/vapi-discovery-to-proposal.json`. It imports inactive.
+n8n > Workflows > **Import from file** > `workflows/ai-voice-agent-discovery-to-proposal.json`. It imports inactive.
 
 ## 3. Credentials
 | Nodes | Credential |

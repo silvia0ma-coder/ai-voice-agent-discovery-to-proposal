@@ -1,4 +1,4 @@
-# Vapi Discovery to Proposal
+# AI Voice Agent: Discovery Call to Proposal
 
 ![n8n](https://img.shields.io/badge/n8n-workflow-EA4B71?logo=n8n&logoColor=white)
 ![Vapi](https://img.shields.io/badge/Vapi-voice%20AI-6C47FF)
@@ -6,7 +6,7 @@
 ![Airtable](https://img.shields.io/badge/Airtable-CRM-18BFFF?logo=airtable&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-An n8n workflow that turns a finished **Vapi voice discovery call** into a client record, an inquiry document, a business audit, a proposal document and a slide deck, then handles the follow-up.
+An **AI voice agent**, built with Vapi and n8n, that runs a client discovery call and turns it into a client record, an inquiry document, a business audit, a proposal document and a slide deck, then handles the follow-up.
 
 > Proposals are drafts for human review and are not sent to the client. One short follow-up email **is** sent automatically, only when the caller consented and gave a valid email.
 
@@ -24,7 +24,7 @@ An n8n workflow that turns a finished **Vapi voice discovery call** into a clien
 
 ```mermaid
 flowchart TD
-  A[Vapi call ends] --> B[1. Intake and duplicate check]
+  A[AI voice agent finishes the call] --> B[1. Intake and duplicate check]
   B --> C[2. Airtable CRM client]
   C --> D[3-4. Inquiry Google Doc, formatted]
   D --> E[5. AI business and competitor research]
@@ -44,11 +44,30 @@ flowchart TD
 
 More diagrams (stages, sequence, failure paths and data model) are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Sample output
+
+All examples below come from test runs. Some personal details are covered.
+
+### Slide deck cover
+![Slide deck cover](docs/images/sample-slides-cover.jpg)
+
+### Discovery inquiry document
+![Discovery inquiry document](docs/images/sample-inquiry-doc.jpg)
+
+### Audit and proposal document
+![Audit and proposal document](docs/images/sample-proposal-doc.jpg)
+
+### Airtable client table
+![Airtable client table](docs/images/sample-airtable-clients.jpg)
+
+### Airtable client directory
+![Airtable client directory](docs/images/sample-airtable-directory.png)
+
 ## Repository structure
 
 | Path | Purpose |
 |---|---|
-| `workflows/vapi-discovery-to-proposal.json` | Sanitized n8n workflow (import this) |
+| `workflows/ai-voice-agent-discovery-to-proposal.json` | Sanitized n8n workflow (import this) |
 | `docs/SETUP.md` | Full setup guide |
 | `docs/VAPI.md` | Vapi assistant settings and fields |
 | `docs/ARCHITECTURE.md` | Diagrams, stage reference and data model |
@@ -59,7 +78,7 @@ More diagrams (stages, sequence, failure paths and data model) are in [docs/ARCH
 
 ## Quick start
 
-1. Import `workflows/vapi-discovery-to-proposal.json` into n8n.
+1. Import `workflows/ai-voice-agent-discovery-to-proposal.json` into n8n.
 2. Create and select credentials: Google Docs, Slides, Drive, Gmail, Airtable, Google Gemini and OpenRouter.
 3. Choose a **web-search capable model** in the OpenRouter node (see [setup](docs/SETUP.md)).
 4. Replace the `YOUR_*` and `REPLACE_*` placeholders.

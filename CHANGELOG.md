@@ -3,7 +3,8 @@
 ## [2.0.0] - 2026-12-23
 ### Added
 - Airtable CRM (clients, calls, follow-up tasks), duplicate-call protection, business and competitor research with an audit document, quality gate, formatted Google Docs, consent-gated Gmail follow-up, failure alerts and error trigger.
-- Workflow screenshot, demo video and new diagrams.
+- Workflow screenshot, sample output, demo video and new diagrams.
+- Project and workflow renamed to make clear this is an AI voice agent.
 
 ### Changed
 - Proposal agent now uses Google Gemini and writes 14 sections. Research model runs through OpenRouter.
