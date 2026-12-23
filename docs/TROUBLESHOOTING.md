@@ -2,12 +2,13 @@
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Vapi call finishes but nothing runs | Vapi points at the `webhook-test` URL, or workflow not published | Use the **Production URL** and publish the workflow |
-| 404 from webhook | Path changed after setting Vapi URL | Re-copy the URL from the webhook node |
-| Webhook returns 401/403 | Header Auth secret mismatch | Use the same secret in Vapi and the node |
-| Empty customer fields | Structured output not attached or field names differ | Check the Vapi structured output names (Setup step 6.4) |
-| `AI_ANALYSIS_FAILED` in log | Agent error or a required heading is missing | Open the execution, inspect the agent output; re-run |
-| Google 403 / "file not found" on move | Wrong folder ID or credential has no access | Check folder IDs and that the OAuth account owns or can edit the folders |
-| Slides populate returns 400 | Unexpected section structure | Inspect `proposal_text` in the data table; verify headings and bullets |
-| Duplicate rows in the log | Upsert matching not set | Set matching on `call_id` |
-| Phone number read back wrongly by the voice agent | Speech-to-text and read-back issue | Fix in the Vapi assistant prompt, not in n8n |
+| Nothing runs after a call | Vapi uses the `webhook-test` URL, or workflow not published | Use the production URL and publish |
+| Re-sent call does nothing | Call ID already in the data table | Delete that row, or use a new call ID |
+| Audit stage fails | Missing headings or citations, or output cut off at the 1,500 token limit | Use a web-search model; raise Max Tokens |
+| Audit links are dead or invented | Research model has no web search | Change the model (SETUP step 4) |
+| Proposal fails the quality gate | `REVISE` verdict, missing heading, short text or unlabelled target | Inspect the agent output in the execution |
+| No follow-up email | Consent value not accepted, or invalid email | Send `yes` or `true` for consent |
+| Follow-up arrives after a minute | Wait node still on test value | Set it to 1 day |
+| Airtable field errors | Column IDs are placeholders | Re-select base and table, then refresh columns |
+| Google 403 or file not found | Wrong folder ID or no access | Check IDs and permissions |
+| Empty customer fields | Structured output field names differ | See [VAPI.md](VAPI.md) |

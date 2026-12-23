@@ -28,7 +28,9 @@ Create a structured output whose result contains these fields. Anything the call
 | `business_need` | string | |
 | `desired_outcome` | string | |
 | `systems_mentioned` | array of strings | |
-| `follow_up_consent` | string | `Confirmed` / `Not confirmed` |
+| `follow_up_consent` | string | `yes` / `no` (`Confirmed` is **not** accepted) |
+| `business_website`, `business_industry`, `business_location` | string | Used by the business research |
+| `products_services`, `target_customers`, `business_model`, `named_competitors` | string | Used by the business research |
 | `current_process` | string | Optional extra context |
 | `pain_points` | array of strings | Optional |
 | `business_impact` | string | Optional |
@@ -66,11 +68,11 @@ These instructions fixed the main problems seen in test calls. Add them to your 
    Use `--dry-run` to see the payload without sending it.
 2. Make one real call and confirm a delivery with a `2xx` response in Vapi's webhook logs.
 3. Test partial calls, missing contact details, a caller who hangs up early and a malformed email or phone number.
-4. In n8n, confirm one Data Table row per call and no duplicates on retry.
+4. In n8n, confirm a `COMPLETE` data table row, and that a re-sent call ID is skipped.
 
 ## 5. Production checklist
 
 - [ ] Workflow active and production webhook URL installed in Vapi
-- [ ] Webhook path is a long random value, and you have considered adding authentication
-- [ ] First real call shows a `2xx` delivery and a complete Google Doc, proposal and deck
+- [ ] Webhook path is a long random value and authentication is added
+- [ ] First real call shows a `2xx` delivery and the inquiry, audit and proposal docs and the deck
 - [ ] Call recordings and transcripts handled in line with your privacy policy and local consent rules

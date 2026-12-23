@@ -8,7 +8,7 @@ Usage:
 
 Notes:
     * The URL is read from the environment (or --url) and is never stored in the repo.
-    * Each run uses a fresh call_id so the Data Table upsert does not overwrite an earlier test row.
+    * Each run uses a fresh call_id so the duplicate-call check does not skip the test.
     * Uses only the Python standard library.
 """
 import argparse
